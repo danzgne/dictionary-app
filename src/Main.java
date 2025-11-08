@@ -18,7 +18,9 @@ public class Main {
                 //Function 1: Find by slang word
                 System.out.print("Enter a slang word to search: ");
                 String slangWord = scan.nextLine();
-                if (swl.findBySlangWord(slangWord)) {
+                ArrayList<String> def = new ArrayList<>();
+                def = swl.findBySlangWord(slangWord);
+                if (def != null) {
                     System.out.println("Definitions for '" + slangWord + "':");
                     ArrayList<String> definitions = swl.getList().get(slangWord);
                     for (String definition : definitions) {

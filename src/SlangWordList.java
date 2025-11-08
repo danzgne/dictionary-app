@@ -16,9 +16,12 @@ public class SlangWordList {
         return dictionary;
     }
 
-    public boolean findBySlangWord(String word) {
-        return dictionary.get(word) != null;
+    public ArrayList<String> findBySlangWord(String word) {
+        return dictionary.get(word);
     }
 
+//    public boolean findByDefinition(String definition) {
+//
+//    }
 
 }
