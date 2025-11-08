@@ -9,7 +9,7 @@ import java.util.HashMap;
 public class SlangWordList {
     private HashMap<String, ArrayList<String>> dictionary;
     public SlangWordList() {
-        dictionary = new HashMap<String, ArrayList<String>>();
+        dictionary = new HashMap<>();
     }
 
     public HashMap<String, ArrayList<String>> getList() {
