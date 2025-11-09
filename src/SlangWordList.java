@@ -7,9 +7,40 @@ import java.util.HashMap;
  */
 
 public class SlangWordList {
+    private static volatile SlangWordList instance;
     private HashMap<String, ArrayList<String>> dictionary;
-    public SlangWordList() {
+    private String sourcePath;
+
+    private SlangWordList() {
+        this("resources/slang.txt");
+    }
+
+    private SlangWordList(String sourcePath) {
+        this.sourcePath = sourcePath;
+        FileOperations fo = new FileOperations();
         dictionary = new HashMap<>();
+        fo.readFile(sourcePath, dictionary);
+
+    }
+
+    public static SlangWordList getInstance() {
+        if (instance == null) {
+            synchronized (SlangWordList.class) {
+                if (instance == null) {
+                    instance = new SlangWordList();
+                }
+            }
+        }
+        return instance;
+    }
+
+    public static SlangWordList initWith(String path) {
+        synchronized (SlangWordList.class) {
+            if (instance == null) {
+                instance = new SlangWordList(path);
+            }
+            return instance;
+        }
     }
 
     public HashMap<String, ArrayList<String>> getList() {
@@ -17,11 +48,22 @@ public class SlangWordList {
     }
 
     public ArrayList<String> findBySlangWord(String word) {
-        return dictionary.get(word);
+        ArrayList<String> defs = dictionary.get(word);
+        return defs == null ? null : new ArrayList<>(defs);
     }
 
-//    public boolean findByDefinition(String definition) {
-//
+//    public ArrayList<String> findByDefinition(String keyword) {
+//        ArrayList<String> results = new ArrayList<>();
+//        for (String key : dictionary.keySet()) {
+//            ArrayList<String> definitions = dictionary.get(key);
+//            for (String definition : definitions) {
+//                if (definition.toLowerCase().contains(keyword.toLowerCase())) {
+//                    results.add(key);
+//                    break;
+//                }
+//            }
+//        }
+//        return results;
 //    }
 
 }
