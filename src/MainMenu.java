@@ -3,7 +3,6 @@ import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
-
 /**
  * @author Hoang Dang
  * @since 9:07 AM, 11/9/2025
@@ -11,9 +10,11 @@ import javax.swing.border.EmptyBorder;
 
 public class MainMenu extends JPanel implements ActionListener {
     JPanel cards = new JPanel(new CardLayout());
+
     final static String SEARCHPANEL = "Search";
     final static String SEARCHDEFINITONSPANEL = "Search Definitions";
     final static String EDITPANEL  = "Edit";
+
     public MainMenu() {
         super(new BorderLayout());
         //Top Panel
@@ -79,7 +80,7 @@ public class MainMenu extends JPanel implements ActionListener {
         //Create and set up the window.
         JFrame frame = new JFrame("Slang Word Dictionary");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(800, 800);
+        frame.setSize(new Dimension(700, 600));
 
         //Create and set up the content pane.
         JComponent newContentPane = new MainMenu();
@@ -87,11 +88,11 @@ public class MainMenu extends JPanel implements ActionListener {
         frame.setContentPane(newContentPane);
 
         //Display the window.
-        frame.pack();
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
 
-    public void run() {
+    public static void run() {
         createAndShowGUI();
     }
 

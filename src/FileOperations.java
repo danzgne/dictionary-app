@@ -60,4 +60,12 @@ public class FileOperations {
             System.out.println("Error writing file " + filePath);
         }
     }
+
+    public void saveHistory(History h) {
+
+    }
+
+    public void loadHistory(History h) {
+
+    }
 }
