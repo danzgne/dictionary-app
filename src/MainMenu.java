@@ -12,6 +12,7 @@ import javax.swing.border.EmptyBorder;
 public class MainMenu extends JPanel implements ActionListener {
     JPanel cards = new JPanel(new CardLayout());
     final static String SEARCHPANEL = "Search";
+    final static String SEARCHDEFINITONSPANEL = "Search Definitions";
     final static String EDITPANEL  = "Edit";
     public MainMenu() {
         super(new BorderLayout());
@@ -25,6 +26,10 @@ public class MainMenu extends JPanel implements ActionListener {
         buttonSearch.setFocusPainted(false);
         buttonSearch.addActionListener(this);
 
+        JButton buttonSearchDef = new JButton("Search Definitions");
+        buttonSearchDef.setFocusPainted(false);
+        buttonSearchDef.addActionListener(this);
+
         JButton buttonEdit = new JButton("Edit");
         buttonEdit.setFocusPainted(false);
         buttonEdit.addActionListener(this);
@@ -32,6 +37,7 @@ public class MainMenu extends JPanel implements ActionListener {
 
         //Add to top panel
         topPanel.add(buttonSearch);
+        topPanel.add(buttonSearchDef);
         topPanel.add(buttonEdit);
 
         //Header wrapper: top panel + separator
@@ -42,7 +48,8 @@ public class MainMenu extends JPanel implements ActionListener {
         header.add(sep, BorderLayout.SOUTH);
 
         //Add to content panel
-        cards.add(new SearchMenu(), SEARCHPANEL);
+        cards.add(new SearchGUI(), SEARCHPANEL);
+        cards.add(new SearchDefinitionsGUI(), SEARCHDEFINITONSPANEL);
         cards.add(new JLabel("HELLO"), EDITPANEL);
         cards.setBorder(new EmptyBorder(12, 12, 12, 12));
 
@@ -60,6 +67,8 @@ public class MainMenu extends JPanel implements ActionListener {
             cl.show(cards, EDITPANEL);
         } else if (cmd.equals(SEARCHPANEL)) {
             cl.show(cards, SEARCHPANEL);
+        } else if (cmd.equals(SEARCHDEFINITONSPANEL)) {
+            cl.show(cards, SEARCHDEFINITONSPANEL);
         }
     }
 

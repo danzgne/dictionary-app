@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @author Hoang Dang
@@ -52,18 +53,26 @@ public class SlangWordList {
         return defs == null ? null : new ArrayList<>(defs);
     }
 
-//    public ArrayList<String> findByDefinition(String keyword) {
-//        ArrayList<String> results = new ArrayList<>();
-//        for (String key : dictionary.keySet()) {
-//            ArrayList<String> definitions = dictionary.get(key);
-//            for (String definition : definitions) {
-//                if (definition.toLowerCase().contains(keyword.toLowerCase())) {
-//                    results.add(key);
-//                    break;
-//                }
-//            }
-//        }
-//        return results;
-//    }
+    public String findByDefinitions(String keyword) {
+        KMPMatcher kmp = new KMPMatcher();
+        keyword = keyword.toLowerCase();
+        StringBuilder results = new StringBuilder();
+        if (!keyword.isEmpty()) {
+            for (Map.Entry<String, ArrayList<String>> entry : this.dictionary.entrySet()) {
+                String slang = entry.getKey();
+                ArrayList<String> defs = entry.getValue();
 
+                for (String def : defs) {
+//                    if (def.toLowerCase().contains(keyword)) {
+                    if (kmp.contains(def.toLowerCase(), keyword)){
+                        results.append(slang)
+                                .append(" : ")
+                                .append(def)
+                                .append("\n");
+                    }
+                }
+            }
+        }
+        return results.toString();
+    }
 }

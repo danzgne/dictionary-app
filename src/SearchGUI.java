@@ -9,11 +9,11 @@ import java.util.ArrayList;
  * @since 9:59 AM, 11/9/2025
  */
 
-public class SearchMenu extends JPanel implements ActionListener {
+public class SearchGUI extends JPanel implements ActionListener {
     JTextField search = new JTextField(20);
     JTextArea resultText = new JTextArea(8, 50);
 
-    public SearchMenu() {
+    public SearchGUI() {
         super(new BorderLayout());
         setBorder(BorderFactory.createEmptyBorder(12,12,12,12));
 
