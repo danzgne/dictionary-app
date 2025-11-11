@@ -29,9 +29,15 @@ public class SearchGUI extends JPanel implements ActionListener {
 
         editorField = new JTextField(10);
 
-        searchBox = new JComboBox<>();
-        searchBox.setPreferredSize(new Dimension(240, 26));
+        History h = History.getInstance();
+        ArrayList<String> recentSearches = h.getRecentRecords();
+        String[] recentSearchesArray = recentSearches.toArray(new String[0]);
+
+        searchBox = new JComboBox<>(recentSearchesArray);
+        searchBox.setSelectedIndex(-1);
+        searchBox.setSelectedItem(null);
         searchBox.setEditable(true);
+        searchBox.setPreferredSize(new Dimension(240, 26));
         searchBox.setEditor(new BasicComboBoxEditor() {
             @Override
             public Component getEditorComponent() {
@@ -96,9 +102,14 @@ public class SearchGUI extends JPanel implements ActionListener {
                 return;
             }
 
-            LocalDateTime time = LocalDateTime.now();
-            DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm:ss");
-            searchBox.insertItemAt(slangWord + " (" + time.format(fmt) + ")", 0);
+//            LocalDateTime time = LocalDateTime.now();
+//            DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm:ss");
+            History h = History.getInstance();
+            h.addRecord(slangWord);
+            String newRecord = h.getMostRecentRecord();
+            searchBox.insertItemAt(newRecord, 0);
+            FileOperations fo = new FileOperations();
+            fo.saveHistory(newRecord);
             if (searchBox.getItemCount() > 10) {
                 searchBox.removeItemAt(searchBox.getItemCount() - 1);
             }
@@ -117,4 +128,6 @@ public class SearchGUI extends JPanel implements ActionListener {
                 resultText.setText("No definitions found for '" + slangWord + "'.");
             }
         }
+
+
     }

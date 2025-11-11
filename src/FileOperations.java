@@ -61,11 +61,25 @@ public class FileOperations {
         }
     }
 
-    public void saveHistory(History h) {
-
+    public void saveHistory(String newRecord) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("resources/history.txt", true))) {
+            bw.write(newRecord);
+            bw.newLine();
+        } catch (IOException ioe) {
+            System.out.println("Error writing history file.");
+        }
     }
 
     public void loadHistory(History h) {
-
+        try (BufferedReader br = new BufferedReader(new FileReader("resources/history.txt"))) {
+            String line;
+            ArrayList<String> records = new ArrayList<>();
+            while ((line = br.readLine()) != null) {
+                records.add(line);
+            }
+            h.setRecords(records);
+        } catch (IOException ioe) {
+            System.out.println("Error reading history file.");
+        }
     }
 }
