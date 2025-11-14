@@ -2,6 +2,7 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
 
 /**
  * @author Hoang Dang
@@ -9,12 +10,15 @@ import javax.swing.border.EmptyBorder;
  */
 
 public class MainMenu extends JPanel implements ActionListener {
+    private static JFrame frame;
     JPanel cards = new JPanel(new CardLayout());
 
-    final static String SEARCHPANEL = "Search";
-    final static String SEARCHDEFINITONSPANEL = "Search Definitions";
+    final static String SEARCH = "Search";
+    final static String SEARCHDEFINITONS = "Search Definitions";
     final static String MANAGEMENT  = "Management";
-    final static String GAMEMODE  = "Gamemode";
+    final static String GAMEMODE  = "Game Mode";
+    final static String SLANGHISTORY = "Slang Words History";
+    final static String DEFINITIONSHISTORY = "Definitions History";
 
     public MainMenu() {
         super(new BorderLayout());
@@ -24,22 +28,22 @@ public class MainMenu extends JPanel implements ActionListener {
         topPanel.setBorder(new EmptyBorder(8, 12, 8, 12));
 
         //Search Panel
-        JButton buttonSearch = new JButton("Search");
+        JButton buttonSearch = new JButton(SEARCH);
         buttonSearch.setPreferredSize(new Dimension(150, 30));
         buttonSearch.setFocusPainted(false);
         buttonSearch.addActionListener(this);
 
-        JButton buttonSearchDef = new JButton("Search Definitions");
+        JButton buttonSearchDef = new JButton(SEARCHDEFINITONS);
         buttonSearchDef.setPreferredSize(new Dimension(150, 30));
         buttonSearchDef.setFocusPainted(false);
         buttonSearchDef.addActionListener(this);
 
-        JButton buttonEdit = new JButton("Management");
+        JButton buttonEdit = new JButton(MANAGEMENT);
         buttonEdit.setPreferredSize(new Dimension(150, 30));
         buttonEdit.setFocusPainted(false);
         buttonEdit.addActionListener(this);
 
-        JButton gameMode = new JButton("Game Mode");
+        JButton gameMode = new JButton(GAMEMODE);
         gameMode.setPreferredSize(new Dimension(150, 30));
         gameMode.setFocusPainted(false);
         gameMode.addActionListener(this);
@@ -50,6 +54,9 @@ public class MainMenu extends JPanel implements ActionListener {
         topPanel.add(buttonSearchDef);
         topPanel.add(buttonEdit);
         topPanel.add(gameMode);
+        JScrollPane scrollTopPanel = new JScrollPane(topPanel,
+                JScrollPane.VERTICAL_SCROLLBAR_NEVER,
+                JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
 
         //Menu bar
         JPanel menuSection = new JPanel(new BorderLayout());
@@ -58,26 +65,45 @@ public class MainMenu extends JPanel implements ActionListener {
         menuSection.add(sep1, BorderLayout.SOUTH);
 
         JMenuBar menuBar = new JMenuBar();
+
         JMenu viewMenu = new JMenu("View");
+
         JMenu historyMenu = new JMenu("History");
+
+        JMenuItem slangHistoryItem = new JMenuItem(SLANGHISTORY);
+        JMenuItem definitionsHistoryItem = new JMenuItem(DEFINITIONSHISTORY);
+        slangHistoryItem.addActionListener(this);
+        definitionsHistoryItem.addActionListener(this);
+
+        historyMenu.add(slangHistoryItem);
+        historyMenu.add(definitionsHistoryItem);
         viewMenu.add(historyMenu);
-        historyMenu.add(new JMenuItem("Search History"));
-        historyMenu.add(new JMenuItem("Search Definitions History"));
+
+        JMenu helpMenu = new JMenu("Help");
+        JMenu helpMenu1 = new JMenu("Documentation");
+        helpMenu1.add(new JMenuItem("User Guide"));
+        helpMenu.add(helpMenu1);
+
+        JMenu aboutMenu = new JMenu("About");
+        JMenuItem aboutItem = new JMenuItem("About this app");
+        aboutMenu.add(aboutItem);
 
         menuBar.add(viewMenu);
+        menuBar.add(helpMenu);
+        menuBar.add(aboutMenu);
         menuSection.add(menuBar, BorderLayout.NORTH);
 
         //Header wrapper: top panel + separator
         JPanel header = new JPanel(new BorderLayout());
         header.add(menuSection, BorderLayout.NORTH);
-        header.add(topPanel, BorderLayout.CENTER);
+        header.add(scrollTopPanel, BorderLayout.CENTER);
         JSeparator sep2 = new JSeparator(SwingConstants.HORIZONTAL);
         sep2.setPreferredSize(new Dimension(1, 2));
         header.add(sep2, BorderLayout.SOUTH);
 
         //Add to content panel
-        cards.add(new SearchGUI(), SEARCHPANEL);
-        cards.add(new SearchDefinitionsGUI(), SEARCHDEFINITONSPANEL);
+        cards.add(new SearchGUI(), SEARCH);
+        cards.add(new SearchDefinitionsGUI(), SEARCHDEFINITONS);
         cards.add(new ManagementGUI(), MANAGEMENT);
         cards.add(new JLabel("Game mode"), GAMEMODE);
         cards.setBorder(new EmptyBorder(12, 12, 12, 12));
@@ -94,10 +120,18 @@ public class MainMenu extends JPanel implements ActionListener {
 
         if (cmd.equals(MANAGEMENT)) {
             cl.show(cards, MANAGEMENT);
-        } else if (cmd.equals(SEARCHPANEL)) {
-            cl.show(cards, SEARCHPANEL);
-        } else if (cmd.equals(SEARCHDEFINITONSPANEL)) {
-            cl.show(cards, SEARCHDEFINITONSPANEL);
+        } else if (cmd.equals(SEARCH)) {
+            cl.show(cards, SEARCH);
+        } else if (cmd.equals(SEARCHDEFINITONS)) {
+            cl.show(cards, SEARCHDEFINITONS);
+        } else if (cmd.equals(SLANGHISTORY)) {
+            SlangSearchHistory h = SlangSearchHistory.getInstance();
+            String[] columnNames = {"No.", "Slang Word", "Timestamp"};
+            h.displayHistoryTable(frame, "Slang Words Search History", columnNames);
+        } else if (cmd.equals(DEFINITIONSHISTORY)) {
+            DefinitionsSearchHistory d = DefinitionsSearchHistory.getInstance();
+            String[] columnNames = {"No.", "Definition Keyword", "Timestamp"};
+            d.displayHistoryTable(frame, "Definitions Search History", columnNames);
         }
     }
 
@@ -106,7 +140,7 @@ public class MainMenu extends JPanel implements ActionListener {
         JFrame.setDefaultLookAndFeelDecorated(true);
 
         //Create and set up the window.
-        JFrame frame = new JFrame("Slang Word Dictionary");
+        frame = new JFrame("Slang Word Dictionary");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(new Dimension(700, 600));
 
