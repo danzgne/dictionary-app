@@ -6,33 +6,11 @@ import java.time.format.DateTimeFormatter;
  * @since 11:09 PM, 11/10/2025
  */
 
-public class History {
-    private static History instance;
-    private ArrayList<String> records;
-    private History() {
+public abstract class History {
+    protected ArrayList<String> records;
+
+    protected History() {
         records = new ArrayList<>();
-        FileOperations fo = new FileOperations();
-        fo.loadHistory(this);
-
-    }
-    public static History getInstance() {
-        if (instance == null) {
-            synchronized (History.class) {
-                if (instance == null) {
-                    instance = new History();
-                }
-            }
-        }
-        return instance;
-    }
-
-    public static History initWith() {
-        synchronized (History.class) {
-            if (instance == null) {
-                instance = new History();
-            }
-            return instance;
-        }
     }
 
     public ArrayList<String> getRecords() {

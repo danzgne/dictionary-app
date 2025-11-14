@@ -61,17 +61,26 @@ public class FileOperations {
         }
     }
 
-    public void saveHistory(String newRecord) {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("resources/history.txt", true))) {
+    public void saveSlangSearchHistory(String newRecord) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("resources/slang_search_history.txt", true))) {
             bw.write(newRecord);
             bw.newLine();
         } catch (IOException ioe) {
-            System.out.println("Error writing history file.");
+            System.out.println("Error writing slang search history file.");
         }
     }
 
-    public void loadHistory(History h) {
-        try (BufferedReader br = new BufferedReader(new FileReader("resources/history.txt"))) {
+    public void saveDefinitionsSearchHistory(String newRecord) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("resources/definitions_search_history.txt", true))) {
+            bw.write(newRecord);
+            bw.newLine();
+        } catch (IOException ioe) {
+            System.out.println("Error writing definitions search history file.");
+        }
+    }
+
+    public void loadSlangSearchHistory(History h) {
+        try (BufferedReader br = new BufferedReader(new FileReader("resources/slang_search_history.txt"))) {
             String line;
             ArrayList<String> records = new ArrayList<>();
             while ((line = br.readLine()) != null) {
@@ -79,7 +88,20 @@ public class FileOperations {
             }
             h.setRecords(records);
         } catch (IOException ioe) {
-            System.out.println("Error reading history file.");
+            System.out.println("Error reading slang search history file.");
+        }
+    }
+
+    public void loadDefinitionsSearchHistory(History h) {
+        try (BufferedReader br = new BufferedReader(new FileReader("resources/definitions_search_history.txt"))) {
+            String line;
+            ArrayList<String> records = new ArrayList<>();
+            while ((line = br.readLine()) != null) {
+                records.add(line);
+            }
+            h.setRecords(records);
+        } catch (IOException ioe) {
+            System.out.println("Error reading definitions search history file.");
         }
     }
 }

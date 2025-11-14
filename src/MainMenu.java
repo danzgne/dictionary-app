@@ -13,7 +13,8 @@ public class MainMenu extends JPanel implements ActionListener {
 
     final static String SEARCHPANEL = "Search";
     final static String SEARCHDEFINITONSPANEL = "Search Definitions";
-    final static String EDITPANEL  = "Edit";
+    final static String MANAGEMENT  = "Management";
+    final static String GAMEMODE  = "Gamemode";
 
     public MainMenu() {
         super(new BorderLayout());
@@ -24,34 +25,61 @@ public class MainMenu extends JPanel implements ActionListener {
 
         //Search Panel
         JButton buttonSearch = new JButton("Search");
+        buttonSearch.setPreferredSize(new Dimension(150, 30));
         buttonSearch.setFocusPainted(false);
         buttonSearch.addActionListener(this);
 
         JButton buttonSearchDef = new JButton("Search Definitions");
+        buttonSearchDef.setPreferredSize(new Dimension(150, 30));
         buttonSearchDef.setFocusPainted(false);
         buttonSearchDef.addActionListener(this);
 
-        JButton buttonEdit = new JButton("Edit");
+        JButton buttonEdit = new JButton("Management");
+        buttonEdit.setPreferredSize(new Dimension(150, 30));
         buttonEdit.setFocusPainted(false);
         buttonEdit.addActionListener(this);
+
+        JButton gameMode = new JButton("Game Mode");
+        gameMode.setPreferredSize(new Dimension(150, 30));
+        gameMode.setFocusPainted(false);
+        gameMode.addActionListener(this);
 
 
         //Add to top panel
         topPanel.add(buttonSearch);
         topPanel.add(buttonSearchDef);
         topPanel.add(buttonEdit);
+        topPanel.add(gameMode);
+
+        //Menu bar
+        JPanel menuSection = new JPanel(new BorderLayout());
+        JSeparator sep1 = new JSeparator(SwingConstants.HORIZONTAL);
+        sep1.setPreferredSize(new Dimension(1, 2));
+        menuSection.add(sep1, BorderLayout.SOUTH);
+
+        JMenuBar menuBar = new JMenuBar();
+        JMenu viewMenu = new JMenu("View");
+        JMenu historyMenu = new JMenu("History");
+        viewMenu.add(historyMenu);
+        historyMenu.add(new JMenuItem("Search History"));
+        historyMenu.add(new JMenuItem("Search Definitions History"));
+
+        menuBar.add(viewMenu);
+        menuSection.add(menuBar, BorderLayout.NORTH);
 
         //Header wrapper: top panel + separator
         JPanel header = new JPanel(new BorderLayout());
-        header.add(topPanel, BorderLayout.NORTH);
-        JSeparator sep = new JSeparator(SwingConstants.HORIZONTAL);
-        sep.setPreferredSize(new Dimension(1, 2));
-        header.add(sep, BorderLayout.SOUTH);
+        header.add(menuSection, BorderLayout.NORTH);
+        header.add(topPanel, BorderLayout.CENTER);
+        JSeparator sep2 = new JSeparator(SwingConstants.HORIZONTAL);
+        sep2.setPreferredSize(new Dimension(1, 2));
+        header.add(sep2, BorderLayout.SOUTH);
 
         //Add to content panel
         cards.add(new SearchGUI(), SEARCHPANEL);
         cards.add(new SearchDefinitionsGUI(), SEARCHDEFINITONSPANEL);
-        cards.add(new JLabel("HELLO"), EDITPANEL);
+        cards.add(new ManagementGUI(), MANAGEMENT);
+        cards.add(new JLabel("Game mode"), GAMEMODE);
         cards.setBorder(new EmptyBorder(12, 12, 12, 12));
 
         //Add to main frames
@@ -64,8 +92,8 @@ public class MainMenu extends JPanel implements ActionListener {
         System.out.println("cmd: " + cmd);
         CardLayout cl = (CardLayout) (cards.getLayout());
 
-        if (cmd.equals(EDITPANEL)) {
-            cl.show(cards, EDITPANEL);
+        if (cmd.equals(MANAGEMENT)) {
+            cl.show(cards, MANAGEMENT);
         } else if (cmd.equals(SEARCHPANEL)) {
             cl.show(cards, SEARCHPANEL);
         } else if (cmd.equals(SEARCHDEFINITONSPANEL)) {

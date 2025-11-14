@@ -29,7 +29,7 @@ public class SearchGUI extends JPanel implements ActionListener {
 
         editorField = new JTextField(10);
 
-        History h = History.getInstance();
+        SlangSearchHistory h = SlangSearchHistory.getInstance();
         ArrayList<String> recentSearches = h.getRecentRecords();
         String[] recentSearchesArray = recentSearches.toArray(new String[0]);
 
@@ -104,12 +104,12 @@ public class SearchGUI extends JPanel implements ActionListener {
 
 //            LocalDateTime time = LocalDateTime.now();
 //            DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm:ss");
-            History h = History.getInstance();
+            SlangSearchHistory h = SlangSearchHistory.getInstance();
             h.addRecord(slangWord);
             String newRecord = h.getMostRecentRecord();
             searchBox.insertItemAt(newRecord, 0);
             FileOperations fo = new FileOperations();
-            fo.saveHistory(newRecord);
+            fo.saveSlangSearchHistory(newRecord);
             if (searchBox.getItemCount() > 10) {
                 searchBox.removeItemAt(searchBox.getItemCount() - 1);
             }
