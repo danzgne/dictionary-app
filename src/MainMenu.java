@@ -2,7 +2,6 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import javax.swing.table.DefaultTableModel;
 
 /**
  * @author Hoang Dang
@@ -21,7 +20,10 @@ public class MainMenu extends JPanel implements ActionListener {
     final static String DEFINITIONSHISTORY = "Definitions History";
 
     public MainMenu() {
-        super(new BorderLayout());
+//        super(new BorderLayout());
+        setLayout(new BorderLayout());
+//        setMinimumSize(new Dimension(700, 600));
+
         //Top Panel
         JPanel topPanel = new JPanel();
         topPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 10));
@@ -79,15 +81,15 @@ public class MainMenu extends JPanel implements ActionListener {
         historyMenu.add(definitionsHistoryItem);
         viewMenu.add(historyMenu);
 
+        JMenu fileMenu = new JMenu("File");
+        JMenuItem settingMenuItem = new JMenuItem("Settings");
+        fileMenu.add(settingMenuItem);
+
         JMenu helpMenu = new JMenu("Help");
-        JMenu helpMenu1 = new JMenu("Documentation");
-        helpMenu1.add(new JMenuItem("User Guide"));
-        helpMenu.add(helpMenu1);
 
         JMenu aboutMenu = new JMenu("About");
-        JMenuItem aboutItem = new JMenuItem("About this app");
-        aboutMenu.add(aboutItem);
 
+        menuBar.add(fileMenu);
         menuBar.add(viewMenu);
         menuBar.add(helpMenu);
         menuBar.add(aboutMenu);
@@ -115,7 +117,7 @@ public class MainMenu extends JPanel implements ActionListener {
 
     public void actionPerformed(ActionEvent e) {
         String cmd = e.getActionCommand();
-        System.out.println("cmd: " + cmd);
+
         CardLayout cl = (CardLayout) (cards.getLayout());
 
         if (cmd.equals(MANAGEMENT)) {
@@ -136,20 +138,40 @@ public class MainMenu extends JPanel implements ActionListener {
     }
 
     private static void createAndShowGUI() {
-        //Make sure we have nice window decorations.
-        JFrame.setDefaultLookAndFeelDecorated(true);
+//        JFrame.setDefaultLookAndFeelDecorated(true);
+        try {
+            UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
-        //Create and set up the window.
         frame = new JFrame("Slang Word Dictionary");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(new Dimension(700, 600));
+        final Dimension minSize = new Dimension(520, 400);
 
-        //Create and set up the content pane.
         JComponent newContentPane = new MainMenu();
-        newContentPane.setOpaque(true); //content panes must be opaque
+        newContentPane.setOpaque(true);
+        newContentPane.setMinimumSize(minSize);
         frame.setContentPane(newContentPane);
 
-        //Display the window.
+        frame.pack();
+        frame.setSize(new Dimension(700, 500));
+//        frame.setSize(new Dimension(700, 600));
+        frame.setMinimumSize(minSize);
+        frame.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                Insets insets = frame.getInsets();
+                int minFrameW = minSize.width + insets.left + insets.right;
+                int minFrameH = minSize.height + insets.top + insets.bottom;
+                int w = frame.getWidth();
+                int h = frame.getHeight();
+                if (w < minFrameW || h < minFrameH) {
+                    frame.setSize(Math.max(w, minFrameW), Math.max(h, minFrameH));
+                }
+            }
+        });
+
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }

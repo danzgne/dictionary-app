@@ -36,7 +36,7 @@ public class SearchDefinitionsGUI extends JPanel implements DocumentListener, Ac
         editorField.getDocument().addDocumentListener(this);
 
         JButton saveButton = new JButton("Save history");
-        saveButton.setPreferredSize(new Dimension(130, 25));
+        saveButton.setPreferredSize(new Dimension(100, 25));
         saveButton.setFocusPainted(false);
         saveButton.addActionListener(this);
 

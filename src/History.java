@@ -80,13 +80,20 @@ public abstract class History {
 
     public void displayHistoryTable(JFrame parent, String title, String... columnNames) {
         JDialog dialog = new JDialog(parent, title, true);
+        dialog.setUndecorated(true);
         dialog.setSize(700, 500);
         dialog.setLocationRelativeTo(parent);
         dialog.setLayout(new BorderLayout());
         //Get history data
         SlangSearchHistory h = SlangSearchHistory.getInstance();
         Object[][] data = getHistoryTableData();
-        DefaultTableModel model = new DefaultTableModel(data, columnNames);
+        DefaultTableModel model = new DefaultTableModel(data, columnNames) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
         JTable table = new JTable(model);
         JScrollPane scrollPane = new JScrollPane(table);
 

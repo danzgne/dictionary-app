@@ -3,8 +3,6 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import javax.swing.plaf.basic.BasicComboBoxEditor;
 
 /**
@@ -18,7 +16,8 @@ public class SearchGUI extends JPanel implements ActionListener {
     JTextArea resultText = new JTextArea(8, 50);
 
     public SearchGUI() {
-        super(new BorderLayout());
+//        super(new BorderLayout());
+        setLayout(new BorderLayout());
         setBorder(BorderFactory.createEmptyBorder(12,12,12,12));
 
         //Search section
