@@ -80,7 +80,7 @@ public abstract class History {
 
     public void displayHistoryTable(JFrame parent, String title, String... columnNames) {
         JDialog dialog = new JDialog(parent, title, true);
-        dialog.setUndecorated(true);
+//        dialog.setUndecorated(true);
         dialog.setSize(700, 500);
         dialog.setLocationRelativeTo(parent);
         dialog.setLayout(new BorderLayout());
@@ -95,9 +95,15 @@ public abstract class History {
         };
 
         JTable table = new JTable(model);
+        table.setShowVerticalLines(true);
+
         JScrollPane scrollPane = new JScrollPane(table);
 
+        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+
         JButton cancelButton = new JButton("Close");
+        cancelButton.setMnemonic('C');
+        cancelButton.setPreferredSize(new Dimension(100, 40));
         cancelButton.setFocusPainted(false);
         cancelButton.addActionListener(new ActionListener() {
             @Override
@@ -105,8 +111,10 @@ public abstract class History {
                 dialog.dispose();
             }
         });
+        bottomPanel.add(cancelButton);
+
         dialog.add(scrollPane, BorderLayout.CENTER);
-        dialog.add(cancelButton, BorderLayout.SOUTH);
+        dialog.add(bottomPanel, BorderLayout.SOUTH);
         dialog.setVisible(true);
     }
 

@@ -87,6 +87,45 @@ public class ManagementGUI extends JPanel implements ActionListener {
 
             table.revalidate();
             table.repaint();
+        } else if (e.getActionCommand().equals(EDIT)) {
+            EditGUI editGUI = new EditGUI();
+            editGUI.display();
+
+            DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
+            table.setModel(newModel);
+
+            table.getColumnModel().getColumn(0).setPreferredWidth(80);
+            table.getColumnModel().getColumn(1).setPreferredWidth(120);
+            table.getColumnModel().getColumn(2).setPreferredWidth(500);
+
+            table.revalidate();
+            table.repaint();
+        } else if (e.getActionCommand().equals(DELETE)) {
+            DeleteGUI deleteGUI = new DeleteGUI();
+            deleteGUI.setVisible(true);
+
+            DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
+            table.setModel(newModel);
+
+            table.getColumnModel().getColumn(0).setPreferredWidth(80);
+            table.getColumnModel().getColumn(1).setPreferredWidth(120);
+            table.getColumnModel().getColumn(2).setPreferredWidth(500);
+
+            table.revalidate();
+            table.repaint();
+        } else if (e.getActionCommand().equals(RESET)) {
+            ResetGUI resetGUI = new ResetGUI();
+            resetGUI.setVisible(true);
+
+            DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
+            table.setModel(newModel);
+
+            table.getColumnModel().getColumn(0).setPreferredWidth(80);
+            table.getColumnModel().getColumn(1).setPreferredWidth(120);
+            table.getColumnModel().getColumn(2).setPreferredWidth(500);
+
+            table.revalidate();
+            table.repaint();
         }
     }
 }

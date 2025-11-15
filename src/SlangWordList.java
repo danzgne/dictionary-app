@@ -15,7 +15,7 @@ public class SlangWordList {
     private String sourcePath;
 
     private SlangWordList() {
-        this("resources/slang.txt");
+        this("resources/input.txt");
     }
 
     private SlangWordList(String sourcePath) {
@@ -112,6 +112,6 @@ public class SlangWordList {
     public void reload() {
         dictionary.clear();
         FileOperations fo = new FileOperations();
-        fo.readFile(sourcePath, dictionary);
+        fo.readFile("resources/slang.txt", dictionary);
     }
 }

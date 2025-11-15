@@ -138,7 +138,7 @@ public class MainMenu extends JPanel implements ActionListener {
     }
 
     private static void createAndShowGUI() {
-//        JFrame.setDefaultLookAndFeelDecorated(true);
+        //Copilot suggested Nimbus look and feel here!
         try {
             UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
         } catch (Exception e) {
@@ -147,6 +147,16 @@ public class MainMenu extends JPanel implements ActionListener {
 
         frame = new JFrame("Slang Word Dictionary");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                FileOperations fo = new FileOperations();
+                fo.writeFile("resources/input.txt", SlangWordList.getInstance().getList());
+                System.out.println("Data saved successfully on exit.");
+            }
+        });
+
         final Dimension minSize = new Dimension(520, 400);
 
         JComponent newContentPane = new MainMenu();
@@ -156,8 +166,9 @@ public class MainMenu extends JPanel implements ActionListener {
 
         frame.pack();
         frame.setSize(new Dimension(750, 610));
-//        frame.setSize(new Dimension(700, 600));
         frame.setMinimumSize(minSize);
+
+        //Copilot suggested code to enforce minimum size here!
         frame.addComponentListener(new ComponentAdapter() {
             @Override
             public void componentResized(ComponentEvent e) {

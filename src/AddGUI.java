@@ -151,13 +151,8 @@ public class AddGUI extends JDialog implements ActionListener {
     private void saveAndClose(SlangWordList swl, String slangWord, ArrayList<String> definitions) {
         swl.getList().put(slangWord, definitions);
 
-        FileOperations fo = new FileOperations();
-        fo.writeFile("resources/slang.txt", swl.getList());
-
-        swl.reload();
-
         JOptionPane.showMessageDialog(this,
-                "Slang word added/updated successfully!",
+                "Slang word added successfully!",
                 "Success",
                 JOptionPane.INFORMATION_MESSAGE);
 
