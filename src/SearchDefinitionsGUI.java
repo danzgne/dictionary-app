@@ -130,42 +130,42 @@ public class SearchDefinitionsGUI extends JPanel implements DocumentListener, Ac
 
         if (keyword.isEmpty()) {
             resultText.setText("");
-            removeHighlights(resultText);
+//            removeHighlights(resultText);
         } else if (results.isEmpty()) {
             resultText.setText("No slang words found for: " + keyword);
-            removeHighlights(resultText);
+//            removeHighlights(resultText);
         } else {
             resultText.setText(results);
-            highlight(resultText, keyword);
+//            highlight(resultText, keyword);
         }
     }
-
-    private void removeHighlights(JTextComponent textComp) {
-        Highlighter hl = textComp.getHighlighter();
-        hl.removeAllHighlights();
-    }
-
-    private void highlight(JTextArea textComp, String patternLower) {
-        if (patternLower == null || patternLower.isEmpty()) {
-            removeHighlights(textComp);
-            return;
-        }
-
-        Highlighter hl = textComp.getHighlighter();
-        Highlighter.HighlightPainter painter = new DefaultHighlighter.DefaultHighlightPainter(Color.GREEN);
-        hl.removeAllHighlights();
-
-        String textLower = textComp.getText().toLowerCase();
-        int index = textLower.indexOf(patternLower);
-        while (index >= 0) {
-            int end = index + patternLower.length();
-            try {
-                hl.addHighlight(index, end, painter);
-            } catch (BadLocationException ble) {
-                ble.printStackTrace();
-            }
-            index = textLower.indexOf(patternLower, end);
-        }
-    }
+//
+//    private void removeHighlights(JTextComponent textComp) {
+//        Highlighter hl = textComp.getHighlighter();
+//        hl.removeAllHighlights();
+//    }
+//
+//    private void highlight(JTextArea textComp, String patternLower) {
+//        if (patternLower == null || patternLower.isEmpty()) {
+//            removeHighlights(textComp);
+//            return;
+//        }
+//
+//        Highlighter hl = textComp.getHighlighter();
+//        Highlighter.HighlightPainter painter = new DefaultHighlighter.DefaultHighlightPainter(Color.GREEN);
+//        hl.removeAllHighlights();
+//
+//        String textLower = textComp.getText().toLowerCase();
+//        int index = textLower.indexOf(patternLower);
+//        while (index >= 0) {
+//            int end = index + patternLower.length();
+//            try {
+//                hl.addHighlight(index, end, painter);
+//            } catch (BadLocationException ble) {
+//                ble.printStackTrace();
+//            }
+//            index = textLower.indexOf(patternLower, end);
+//        }
+//    }
 
 }
