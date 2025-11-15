@@ -31,22 +31,22 @@ public class MainMenu extends JPanel implements ActionListener {
 
         //Search Panel
         JButton buttonSearch = new JButton(SEARCH);
-        buttonSearch.setPreferredSize(new Dimension(150, 30));
+        buttonSearch.setPreferredSize(new Dimension(150, 40));
         buttonSearch.setFocusPainted(false);
         buttonSearch.addActionListener(this);
 
         JButton buttonSearchDef = new JButton(SEARCHDEFINITONS);
-        buttonSearchDef.setPreferredSize(new Dimension(150, 30));
+        buttonSearchDef.setPreferredSize(new Dimension(150, 40));
         buttonSearchDef.setFocusPainted(false);
         buttonSearchDef.addActionListener(this);
 
         JButton buttonEdit = new JButton(MANAGEMENT);
-        buttonEdit.setPreferredSize(new Dimension(150, 30));
+        buttonEdit.setPreferredSize(new Dimension(150, 40));
         buttonEdit.setFocusPainted(false);
         buttonEdit.addActionListener(this);
 
         JButton gameMode = new JButton(GAMEMODE);
-        gameMode.setPreferredSize(new Dimension(150, 30));
+        gameMode.setPreferredSize(new Dimension(150, 40));
         gameMode.setFocusPainted(false);
         gameMode.addActionListener(this);
 
@@ -155,7 +155,7 @@ public class MainMenu extends JPanel implements ActionListener {
         frame.setContentPane(newContentPane);
 
         frame.pack();
-        frame.setSize(new Dimension(700, 500));
+        frame.setSize(new Dimension(750, 610));
 //        frame.setSize(new Dimension(700, 600));
         frame.setMinimumSize(minSize);
         frame.addComponentListener(new ComponentAdapter() {

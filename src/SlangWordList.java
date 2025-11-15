@@ -1,3 +1,5 @@
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -63,7 +65,6 @@ public class SlangWordList {
                 ArrayList<String> defs = entry.getValue();
 
                 for (String def : defs) {
-//                    if (def.toLowerCase().contains(keyword)) {
                     if (kmp.contains(def.toLowerCase(), keyword)){
                         results.append(slang)
                                 .append(" : ")
@@ -76,5 +77,41 @@ public class SlangWordList {
         return results.toString();
     }
 
+    public Object[][] getDataAsTable() {
+        Object[][] data = new Object[dictionary.size()][3];
+        int index = 0;
+        for (Map.Entry<String, ArrayList<String>> entry : dictionary.entrySet()) {
+            String slang = entry.getKey();
+            ArrayList<String> defs = entry.getValue();
+            StringBuilder defStr = new StringBuilder();
+            for (int i = 0; i < defs.size(); i++) {
+                defStr.append(defs.get(i));
+                if (i != defs.size() - 1) {
+                    defStr.append(" | ");
+                }
+            }
+            data[index][0] = index + 1;
+            data[index][1] = slang;
+            data[index][2] = defStr.toString();
+            index++;
+        }
+        return data;
+    }
 
+    public DefaultTableModel getTableModel() {
+        String[] columnNames = {"No.", "Slang Word", "Definition(s)"};
+        DefaultTableModel model = new DefaultTableModel(getDataAsTable(), columnNames) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        return model;
+    }
+
+    public void reload() {
+        dictionary.clear();
+        FileOperations fo = new FileOperations();
+        fo.readFile(sourcePath, dictionary);
+    }
 }
