@@ -9,10 +9,18 @@ import java.util.ArrayList;
  */
 
 public class AddGUI extends JDialog implements ActionListener {
+    private JPanel parent;
     private final JTextField slangWordField;
     private final JTextArea definitionArea;
 
     public AddGUI() {
+        parent = new JPanel();
+        slangWordField = new JTextField();
+        definitionArea = new JTextArea();
+    }
+
+    public AddGUI(JPanel parent) {
+        this.parent = parent;
         setTitle("Add New Slang Word");
         setModal(true);
         setLayout(new BorderLayout(10, 10));
@@ -87,7 +95,6 @@ public class AddGUI extends JDialog implements ActionListener {
 
         setMinimumSize(new Dimension(450, 300));
         pack();
-        setLocationRelativeTo(null);
     }
 
     public void actionPerformed(ActionEvent e) {
@@ -160,6 +167,7 @@ public class AddGUI extends JDialog implements ActionListener {
     }
 
     public void display() {
+        setLocationRelativeTo(parent);
         setVisible(true);
     }
 }

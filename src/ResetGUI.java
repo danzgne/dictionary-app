@@ -8,8 +8,14 @@ import java.awt.event.*;
  */
 
 public class ResetGUI extends JDialog implements ActionListener {
+    private JPanel parent;
 
     public ResetGUI() {
+        parent = new JPanel();
+    }
+
+    public ResetGUI(JPanel parent) {
+        this.parent = parent;
         setTitle("Reset Slang Words");
         setModal(true);
         setLayout(new BorderLayout(10, 10));
@@ -46,7 +52,6 @@ public class ResetGUI extends JDialog implements ActionListener {
 
         setMinimumSize(new Dimension(450, 150));
         pack();
-        setLocationRelativeTo(null);
     }
 
     public void actionPerformed(ActionEvent e) {
@@ -73,5 +78,10 @@ public class ResetGUI extends JDialog implements ActionListener {
 
             dispose();
         }
+    }
+
+    public void display() {
+        setLocationRelativeTo(parent);
+        setVisible(true);
     }
 }

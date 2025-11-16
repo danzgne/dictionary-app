@@ -9,9 +9,16 @@ import java.util.ArrayList;
  */
 
 public class DeleteGUI extends JDialog implements ActionListener {
+    private JPanel parent;
     private final JTextField slangWordField;
 
     public DeleteGUI() {
+        parent = new JPanel();
+        slangWordField = new JTextField();
+    }
+
+    public DeleteGUI(JPanel parent) {
+        this.parent = parent;
         setTitle("Delete Slang Word");
         setModal(true);
         setLayout(new BorderLayout(10, 10));
@@ -116,5 +123,10 @@ public class DeleteGUI extends JDialog implements ActionListener {
                 JOptionPane.INFORMATION_MESSAGE);
 
         dispose();
+    }
+
+    public void display() {
+        setLocationRelativeTo(parent);
+        setVisible(true);
     }
 }

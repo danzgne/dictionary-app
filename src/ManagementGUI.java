@@ -60,6 +60,10 @@ public class ManagementGUI extends JPanel implements ActionListener {
         optionPanel.add(deleteButton);
         optionPanel.add(resetButton);
 
+        JPanel optionPanelContainer = new JPanel(new GridBagLayout());
+        optionPanelContainer.setBorder(BorderFactory.createEmptyBorder(3, 0, 3, 0));
+        optionPanelContainer.add(optionPanel, new GridBagConstraints());
+
         //Title
         JLabel title = new JLabel("Slang Words Management", SwingConstants.CENTER);
         title.setFont(new Font(title.getFont().getFontName(), Font.BOLD, 18));
@@ -70,12 +74,12 @@ public class ManagementGUI extends JPanel implements ActionListener {
 
         add(topPanel, BorderLayout.NORTH);
         add(tableScrollPane, BorderLayout.CENTER);
-        add(optionPanel, BorderLayout.SOUTH);
+        add(optionPanelContainer, BorderLayout.SOUTH);
     }
 
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals(ADD)) {
-            AddGUI addGUI = new AddGUI();
+            AddGUI addGUI = new AddGUI(this);
             addGUI.display();
 
             DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
@@ -88,7 +92,7 @@ public class ManagementGUI extends JPanel implements ActionListener {
             table.revalidate();
             table.repaint();
         } else if (e.getActionCommand().equals(EDIT)) {
-            EditGUI editGUI = new EditGUI();
+            EditGUI editGUI = new EditGUI(this);
             editGUI.display();
 
             DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
@@ -101,8 +105,8 @@ public class ManagementGUI extends JPanel implements ActionListener {
             table.revalidate();
             table.repaint();
         } else if (e.getActionCommand().equals(DELETE)) {
-            DeleteGUI deleteGUI = new DeleteGUI();
-            deleteGUI.setVisible(true);
+            DeleteGUI deleteGUI = new DeleteGUI(this);
+            deleteGUI.display();
 
             DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
             table.setModel(newModel);
@@ -114,8 +118,8 @@ public class ManagementGUI extends JPanel implements ActionListener {
             table.revalidate();
             table.repaint();
         } else if (e.getActionCommand().equals(RESET)) {
-            ResetGUI resetGUI = new ResetGUI();
-            resetGUI.setVisible(true);
+            ResetGUI resetGUI = new ResetGUI(this);
+            resetGUI.display();
 
             DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
             table.setModel(newModel);

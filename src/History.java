@@ -80,7 +80,6 @@ public abstract class History {
 
     public void displayHistoryTable(JFrame parent, String title, String... columnNames) {
         JDialog dialog = new JDialog(parent, title, true);
-//        dialog.setUndecorated(true);
         dialog.setSize(700, 500);
         dialog.setLocationRelativeTo(parent);
         dialog.setLayout(new BorderLayout());
