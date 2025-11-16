@@ -114,4 +114,19 @@ public class SlangWordList {
         FileOperations fo = new FileOperations();
         fo.readFile("resources/slang.txt", dictionary);
     }
+
+    public String getRandomSlangWord() {
+        ArrayList<String> keys = new ArrayList<>(dictionary.keySet());
+        int randomIndex = (int) (Math.random() * keys.size());
+        String slangWord = keys.get(randomIndex);
+        ArrayList<String> definitions = dictionary.get(slangWord);
+        StringBuilder result = new StringBuilder(slangWord).append(" : ");
+        for (int i = 0; i < definitions.size(); i++) {
+            result.append(definitions.get(i));
+            if (i != definitions.size() - 1) {
+                result.append(" | ");
+            }
+        }
+        return result.toString();
+    }
 }

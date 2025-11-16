@@ -1,6 +1,7 @@
 import java.io.*;
 import java.util.*;
-
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 /**
  * @author Hoang Dang
  * @since 6:18 PM, 11/8/2025
@@ -24,11 +25,11 @@ public class FileOperations {
                         definitions.add(dict[i]);
                     }
                 }
-                ArrayList<String> test = dictionary.put(key, definitions);
+                dictionary.put(key, definitions);
+//                ArrayList<String> test = dictionary.put(key, definitions);
 //                if (test != null) {
-//                    System.out.println("Duplicate key found: " + key);
+//                    System.out.println("Duplicate key " + num++ + " found: " + key);
 //                }
-//                System.out.println(num++);
 //                for (int i = 0; i < definitions.size(); i++) {
 //                    System.out.println("Key: " + key + " - Definition " + (i + 1) + ": " + definitions.get(i));
 //                }
@@ -102,6 +103,33 @@ public class FileOperations {
             h.setRecords(records);
         } catch (IOException ioe) {
             System.out.println("Error reading definitions search history file.");
+        }
+    }
+
+    public void saveTodayWord(String word) {
+        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream("resources/today_word.bin"))) {
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            LocalDate now = LocalDate.now();
+            String today = dtf.format(now);
+            dos.writeUTF(today);
+            dos.writeUTF(word);
+        } catch (IOException ioe) {
+            System.out.println("Error writing today's slang word file.");
+        }
+    }
+
+    public void loadTodayWord(ArrayList<String> output) {
+        try (DataInputStream dis = new DataInputStream(new FileInputStream("resources/today_word.bin"))) {
+            String date = dis.readUTF();
+            String slangWord = dis.readUTF();
+            if (!date.isEmpty()) {
+                output.add(date);
+                output.add(slangWord);
+            }
+        } catch (IOException ioe) {
+            System.out.println("Error reading today's slang word file.");
+            output.add("");
+            output.add("");
         }
     }
 }

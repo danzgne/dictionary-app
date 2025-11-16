@@ -20,9 +20,7 @@ public class MainMenu extends JPanel implements ActionListener {
     final static String DEFINITIONSHISTORY = "Definitions History";
 
     public MainMenu() {
-//        super(new BorderLayout());
         setLayout(new BorderLayout());
-//        setMinimumSize(new Dimension(700, 600));
 
         //Top Panel
         JPanel topPanel = new JPanel();
@@ -94,6 +92,9 @@ public class MainMenu extends JPanel implements ActionListener {
         menuBar.add(helpMenu);
         menuBar.add(aboutMenu);
         menuSection.add(menuBar, BorderLayout.NORTH);
+
+        //Random section
+        menuSection.add(new RandomGUI(), BorderLayout.CENTER);
 
         //Header wrapper: top panel + separator
         JPanel header = new JPanel(new BorderLayout());
