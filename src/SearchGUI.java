@@ -16,7 +16,6 @@ public class SearchGUI extends JPanel implements ActionListener {
     JTextArea resultText = new JTextArea(8, 50);
 
     public SearchGUI() {
-//        super(new BorderLayout());
         setLayout(new BorderLayout());
         setBorder(BorderFactory.createEmptyBorder(12,12,12,12));
 
@@ -51,14 +50,10 @@ public class SearchGUI extends JPanel implements ActionListener {
             @Override
             public void setItem(Object anObject) {
                 anObject = searchBox.getSelectedItem();
-                if (anObject == null) {
-                    return;
-                }
-                else {
+                if (anObject != null) {
                     int idx = ((String) anObject).lastIndexOf(" (");
                     if (idx > 0) anObject = ((String) anObject).substring(0, idx);
                     editorField.setText((String) anObject);
-                    return;
                 }
             }
         });
@@ -95,38 +90,31 @@ public class SearchGUI extends JPanel implements ActionListener {
     }
 
     public void actionPerformed(ActionEvent e) {
-            String slangWord = editorField.getText().trim();
-            if (slangWord.isEmpty()) {
-                resultText.setText("");
-                return;
-            }
-
-//            LocalDateTime time = LocalDateTime.now();
-//            DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm:ss");
-            SlangSearchHistory h = SlangSearchHistory.getInstance();
-            h.addRecord(slangWord);
-            String newRecord = h.getMostRecentRecord();
-            searchBox.insertItemAt(newRecord, 0);
-            FileOperations fo = new FileOperations();
-            fo.saveSlangSearchHistory(newRecord);
-            if (searchBox.getItemCount() > 10) {
-                searchBox.removeItemAt(searchBox.getItemCount() - 1);
-            }
-            searchBox.updateUI();
-            editorField.setText("");
-
-            SlangWordList swl = SlangWordList.getInstance();
-            ArrayList<String> definitions = swl.findBySlangWord(slangWord);
-            if (definitions != null && !definitions.isEmpty()) {
-                StringBuilder result = new StringBuilder("Definitions for '" + slangWord + "':\n");
-                for (String def : definitions) {
-                    result.append("- ").append(def).append("\n");
-                }
-                resultText.setText(result.toString());
-            } else {
-                resultText.setText("No definitions found for '" + slangWord + "'.");
-            }
+        String slangWord = editorField.getText().trim();
+        if (slangWord.isEmpty()) {
+            resultText.setText("");
+            return;
         }
-
-
+        SlangSearchHistory h = SlangSearchHistory.getInstance();
+        h.addRecord(slangWord);
+        String newRecord = h.getMostRecentRecord();
+        searchBox.insertItemAt(newRecord, 0);
+        FileOperations fo = new FileOperations();
+        fo.saveSlangSearchHistory(newRecord);
+        if (searchBox.getItemCount() > 10) {
+            searchBox.removeItemAt(searchBox.getItemCount() - 1);
+        }
+        searchBox.updateUI();
+        editorField.setText("");
+        SlangWordList swl = SlangWordList.getInstance();
+        ArrayList<String> definitions = swl.findBySlangWord(slangWord);
+        if (definitions != null && !definitions.isEmpty()) {
+            StringBuilder result = new StringBuilder("Definitions for '" + slangWord + "':\n");
+            for (String def : definitions) {
+                result.append("- ").append(def).append("\n");
+            }
+            resultText.setText(result.toString());
+        } else
+            resultText.setText("No definitions found for '" + slangWord + "'.");
     }
+}

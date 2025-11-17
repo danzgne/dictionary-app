@@ -14,7 +14,14 @@ public class MainMenu extends JPanel implements ActionListener {
     private JPanel cards = new JPanel(new CardLayout());
     private JPanel menuSection;
     private JPanel randomSection;
+    private RandomGUI randomGUI;
     private JButton[] topButtons;
+
+    // Child GUI instances - initialized once
+    private SearchGUI searchGUI;
+    private SearchDefinitionsGUI searchDefinitionsGUI;
+    private ManagementGUI managementGUI;
+    private GameModeGUI gameModeGUI;
 
     final static String SEARCH = "Search";
     final static String SEARCHDEFINITONS = "Search Definitions";
@@ -22,6 +29,7 @@ public class MainMenu extends JPanel implements ActionListener {
     final static String GAMEMODE  = "Game Mode";
     final static String SLANGHISTORY = "Slang Words History";
     final static String DEFINITIONSHISTORY = "Definitions History";
+    final static String RANDOMREFRESH = "Refresh";
 
     public MainMenu() {
         setLayout(new BorderLayout());
@@ -52,7 +60,7 @@ public class MainMenu extends JPanel implements ActionListener {
         gameMode.setFocusPainted(false);
         gameMode.addActionListener(this);
 
-        // Store buttons for enable/disable
+        //Store buttons for enable/disable
         topButtons = new JButton[]{buttonSearch, buttonSearchDef, buttonEdit, gameMode};
 
         //Add to top panel
@@ -99,16 +107,9 @@ public class MainMenu extends JPanel implements ActionListener {
         menuBar.add(aboutMenu);
         menuSection.add(menuBar, BorderLayout.NORTH);
 
-        //Random section
-        randomSection = new JPanel(new BorderLayout());
-        randomSection.add(new RandomGUI(), BorderLayout.CENTER);
-        JPanel refreshPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        JButton refreshButton = new JButton("Refresh");
-        refreshButton.setFocusPainted(false);
-        refreshPanel.add(refreshButton);
-        refreshButton.addActionListener(this);
-
-        randomSection.add(refreshPanel, BorderLayout.SOUTH);
+        //Random section - initialize once
+        randomGUI = new RandomGUI();
+        randomSection = createRandomSection();
         menuSection.add(randomSection, BorderLayout.CENTER);
 
         //Header wrapper: top panel + separator
@@ -119,18 +120,40 @@ public class MainMenu extends JPanel implements ActionListener {
         sep2.setPreferredSize(new Dimension(1, 2));
         header.add(sep2, BorderLayout.SOUTH);
 
-        //Add to content panel
-        cards.add(new SearchGUI(), SEARCH);
-        cards.add(new SearchDefinitionsGUI(), SEARCHDEFINITONS);
-        cards.add(new ManagementGUI(), MANAGEMENT);
-        GameModeGUI gameModeGUI = new GameModeGUI();
+        //Add to content panel, initialize all child GUIs once
+        searchGUI = new SearchGUI();
+        searchDefinitionsGUI = new SearchDefinitionsGUI();
+        managementGUI = new ManagementGUI();
+        gameModeGUI = new GameModeGUI();
         gameModeGUI.setMainMenu(this);
+
+        cards.add(searchGUI, SEARCH);
+        cards.add(searchDefinitionsGUI, SEARCHDEFINITONS);
+        cards.add(managementGUI, MANAGEMENT);
         cards.add(gameModeGUI, GAMEMODE);
         cards.setBorder(new EmptyBorder(12, 12, 12, 12));
 
         //Add to main frames
         add(header, BorderLayout.NORTH);
         add(cards, BorderLayout.CENTER);
+    }
+
+    private JPanel createRandomSection() {
+        JPanel section = new JPanel(new BorderLayout());
+        section.add(randomGUI, BorderLayout.CENTER);
+        JPanel refreshPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JButton refreshButton = new JButton(RANDOMREFRESH);
+        refreshButton.setFocusPainted(false);
+        refreshPanel.add(refreshButton);
+        refreshButton.addActionListener(this);
+        section.add(refreshPanel, BorderLayout.SOUTH);
+        return section;
+    }
+
+    private void reloadRandomSection() {
+        randomGUI.reload();
+        randomSection.revalidate();
+        randomSection.repaint();
     }
 
     public void actionPerformed(ActionEvent e) {
@@ -154,25 +177,8 @@ public class MainMenu extends JPanel implements ActionListener {
             DefinitionsSearchHistory d = DefinitionsSearchHistory.getInstance();
             String[] columnNames = {"No.", "Definition Keyword", "Timestamp"};
             d.displayHistoryTable(frame, "Definitions Search History", columnNames);
-        } else if (cmd.equals("Refresh")) {
-            // Remove old random section
-            menuSection.remove(randomSection);
-            
-            // Create new random section
-            randomSection = new JPanel(new BorderLayout());
-            randomSection.add(new RandomGUI(), BorderLayout.CENTER);
-            JPanel refreshPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-            JButton refreshButton = new JButton("Refresh");
-            refreshButton.setFocusPainted(false);
-            refreshPanel.add(refreshButton);
-            refreshButton.addActionListener(this);
-
-            randomSection.add(refreshPanel, BorderLayout.SOUTH);
-            menuSection.add(randomSection, BorderLayout.CENTER);
-            
-            // Refresh UI
-            menuSection.revalidate();
-            menuSection.repaint();
+        } else if (cmd.equals(RANDOMREFRESH)) {
+            reloadRandomSection();
         }
     }
 

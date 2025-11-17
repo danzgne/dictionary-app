@@ -3,8 +3,8 @@
  * @since 11:56 PM, 11/9/2025
  */
 
+//Knuth-Morris-Pratt (KMP) algorithm for substring search
 public class KMPMatcher {
-
     private static int[] buildLPS(String pattern) {
         int m = pattern.length();
         int[] lps = new int[m];

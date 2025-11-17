@@ -11,11 +11,16 @@ public class ResetGUI extends JDialog implements ActionListener {
     private JPanel parent;
 
     public ResetGUI() {
-        parent = new JPanel();
+        this.parent = null;
+        initializeDialog();
     }
 
     public ResetGUI(JPanel parent) {
         this.parent = parent;
+        initializeDialog();
+    }
+
+    private void initializeDialog() {
         setTitle("Reset Slang Words");
         setModal(true);
         setLayout(new BorderLayout(10, 10));
@@ -80,8 +85,7 @@ public class ResetGUI extends JDialog implements ActionListener {
         }
     }
 
-    public void display() {
-        setLocationRelativeTo(parent);
-        setVisible(true);
+    public void setParent(JPanel parent) {
+        this.parent = parent;
     }
 }

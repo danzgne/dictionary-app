@@ -14,13 +14,20 @@ public class AddGUI extends JDialog implements ActionListener {
     private final JTextArea definitionArea;
 
     public AddGUI() {
-        parent = new JPanel();
+        this.parent = null;
         slangWordField = new JTextField();
         definitionArea = new JTextArea();
+        initializeDialog();
     }
 
     public AddGUI(JPanel parent) {
         this.parent = parent;
+        slangWordField = new JTextField();
+        definitionArea = new JTextArea();
+        initializeDialog();
+    }
+
+    private void initializeDialog() {
         setTitle("Add New Slang Word");
         setModal(true);
         setLayout(new BorderLayout(10, 10));
@@ -42,7 +49,6 @@ public class AddGUI extends JDialog implements ActionListener {
         gbc.weightx = 0;
         inputPanel.add(slangLabel, gbc);
 
-        slangWordField = new JTextField(25);
         slangWordField.setPreferredSize(new Dimension(250, 30));
         gbc.gridx = 1;
         gbc.gridy = 0;
@@ -57,7 +63,6 @@ public class AddGUI extends JDialog implements ActionListener {
         gbc.weighty = 0;
         inputPanel.add(defLabel, gbc);
 
-        definitionArea = new JTextArea(6, 25);
         definitionArea.setLineWrap(true);
         definitionArea.setWrapStyleWord(true);
         definitionArea.setFont(definitionArea.getFont().deriveFont(12f));
@@ -166,8 +171,13 @@ public class AddGUI extends JDialog implements ActionListener {
         dispose();
     }
 
-    public void display() {
-        setLocationRelativeTo(parent);
-        setVisible(true);
+    public void reload() {
+        slangWordField.setText("");
+        definitionArea.setText("");
+        slangWordField.requestFocusInWindow();
+    }
+
+    public void setParent(JPanel parent) {
+        this.parent = parent;
     }
 }

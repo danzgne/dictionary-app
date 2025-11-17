@@ -66,7 +66,7 @@ public class GameModeGUI extends JPanel implements ActionListener {
         contentPanel.add(game1Panel);
         contentPanel.add(Box.createRigidArea(new Dimension(0, 25)));
 
-        // Game 2: Guess Slang
+        //Game 2: Guess Slang
         JPanel game2Panel = createGameOptionPanel(
             "2. Guess the Slang Word",
             "<html>You will be given a definition and 4 possible slang words." +

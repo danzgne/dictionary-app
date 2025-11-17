@@ -11,7 +11,6 @@ public class FileOperations {
     public void readFile(String filePath, HashMap<String, ArrayList<String>> dictionary) {
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line = br.readLine();
-//            long num = 1;
             while ((line = br.readLine()) != null) {
                 String regress = "`|\\|\\s";
                 String[] dict = line.split(regress);
@@ -26,13 +25,6 @@ public class FileOperations {
                     }
                 }
                 dictionary.put(key, definitions);
-//                ArrayList<String> test = dictionary.put(key, definitions);
-//                if (test != null) {
-//                    System.out.println("Duplicate key " + num++ + " found: " + key);
-//                }
-//                for (int i = 0; i < definitions.size(); i++) {
-//                    System.out.println("Key: " + key + " - Definition " + (i + 1) + ": " + definitions.get(i));
-//                }
             }
         } catch (IOException ioe) {
             System.out.println("Error opening file " + filePath);

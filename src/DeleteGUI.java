@@ -13,12 +13,18 @@ public class DeleteGUI extends JDialog implements ActionListener {
     private final JTextField slangWordField;
 
     public DeleteGUI() {
-        parent = new JPanel();
+        this.parent = null;
         slangWordField = new JTextField();
+        initializeDialog();
     }
 
     public DeleteGUI(JPanel parent) {
         this.parent = parent;
+        slangWordField = new JTextField();
+        initializeDialog();
+    }
+
+    private void initializeDialog() {
         setTitle("Delete Slang Word");
         setModal(true);
         setLayout(new BorderLayout(10, 10));
@@ -40,7 +46,6 @@ public class DeleteGUI extends JDialog implements ActionListener {
         gbc.weightx = 0;
         inputPanel.add(slangLabel, gbc);
 
-        slangWordField = new JTextField(25);
         slangWordField.setPreferredSize(new Dimension(250, 30));
         gbc.gridx = 1;
         gbc.gridy = 0;
@@ -72,7 +77,6 @@ public class DeleteGUI extends JDialog implements ActionListener {
 
         setMinimumSize(new Dimension(450, 150));
         pack();
-        setLocationRelativeTo(null);
     }
 
     public void actionPerformed(ActionEvent e) {
@@ -124,8 +128,12 @@ public class DeleteGUI extends JDialog implements ActionListener {
         dispose();
     }
 
-    public void display() {
-        setLocationRelativeTo(parent);
-        setVisible(true);
+    public void reload() {
+        slangWordField.setText("");
+        slangWordField.requestFocusInWindow();
+    }
+
+    public void setParent(JPanel parent) {
+        this.parent = parent;
     }
 }

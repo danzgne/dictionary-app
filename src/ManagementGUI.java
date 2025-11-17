@@ -10,12 +10,17 @@ import java.awt.event.ActionListener;
  */
 
 public class ManagementGUI extends JPanel implements ActionListener {
-    private final DefaultTableModel tableModel;
-    private final JTable table;
     private final String ADD = "Add";
     private final String EDIT = "Edit";
     private final String DELETE = "Delete";
     private final String RESET = "Reset";
+
+    private final DefaultTableModel tableModel;
+    private final JTable table;
+    private final AddGUI addGUI;
+    private final EditGUI editGUI;
+    private final DeleteGUI deleteGUI;
+    private final ResetGUI resetGUI;
 
     public ManagementGUI() {
         //Slang word table
@@ -32,6 +37,15 @@ public class ManagementGUI extends JPanel implements ActionListener {
         table.getColumnModel().getColumn(2).setPreferredWidth(500);
 
         JScrollPane tableScrollPane = new JScrollPane(table);
+
+        addGUI = new AddGUI();
+        addGUI.setParent(this);
+        editGUI = new EditGUI();
+        editGUI.setParent(this);
+        deleteGUI = new DeleteGUI();
+        deleteGUI.setParent(this);
+        resetGUI = new ResetGUI();
+        resetGUI.setParent(this);
 
         //Option buttons
         JButton addButton = new JButton(ADD);
@@ -79,57 +93,36 @@ public class ManagementGUI extends JPanel implements ActionListener {
 
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals(ADD)) {
-            AddGUI addGUI = new AddGUI(this);
-            addGUI.display();
-
-            DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
-            table.setModel(newModel);
-
-            table.getColumnModel().getColumn(0).setPreferredWidth(80);
-            table.getColumnModel().getColumn(1).setPreferredWidth(120);
-            table.getColumnModel().getColumn(2).setPreferredWidth(500);
-
-            table.revalidate();
-            table.repaint();
+            addGUI.reload();
+            addGUI.setLocationRelativeTo(this);
+            addGUI.setVisible(true);
+            refreshTable();
         } else if (e.getActionCommand().equals(EDIT)) {
-            EditGUI editGUI = new EditGUI(this);
-            editGUI.display();
-
-            DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
-            table.setModel(newModel);
-
-            table.getColumnModel().getColumn(0).setPreferredWidth(80);
-            table.getColumnModel().getColumn(1).setPreferredWidth(120);
-            table.getColumnModel().getColumn(2).setPreferredWidth(500);
-
-            table.revalidate();
-            table.repaint();
+            editGUI.reload();
+            editGUI.setLocationRelativeTo(this);
+            editGUI.setVisible(true);
+            refreshTable();
         } else if (e.getActionCommand().equals(DELETE)) {
-            DeleteGUI deleteGUI = new DeleteGUI(this);
-            deleteGUI.display();
-
-            DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
-            table.setModel(newModel);
-
-            table.getColumnModel().getColumn(0).setPreferredWidth(80);
-            table.getColumnModel().getColumn(1).setPreferredWidth(120);
-            table.getColumnModel().getColumn(2).setPreferredWidth(500);
-
-            table.revalidate();
-            table.repaint();
+            deleteGUI.reload();
+            deleteGUI.setLocationRelativeTo(this);
+            deleteGUI.setVisible(true);
+            refreshTable();
         } else if (e.getActionCommand().equals(RESET)) {
-            ResetGUI resetGUI = new ResetGUI(this);
-            resetGUI.display();
-
-            DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
-            table.setModel(newModel);
-
-            table.getColumnModel().getColumn(0).setPreferredWidth(80);
-            table.getColumnModel().getColumn(1).setPreferredWidth(120);
-            table.getColumnModel().getColumn(2).setPreferredWidth(500);
-
-            table.revalidate();
-            table.repaint();
+            resetGUI.setLocationRelativeTo(this);
+            resetGUI.setVisible(true);
+            refreshTable();
         }
+    }
+
+    private void refreshTable() {
+        DefaultTableModel newModel = SlangWordList.getInstance().getTableModel();
+        table.setModel(newModel);
+
+        table.getColumnModel().getColumn(0).setPreferredWidth(80);
+        table.getColumnModel().getColumn(1).setPreferredWidth(120);
+        table.getColumnModel().getColumn(2).setPreferredWidth(500);
+
+        table.revalidate();
+        table.repaint();
     }
 }

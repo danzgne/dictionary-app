@@ -12,6 +12,8 @@ import java.util.ArrayList;
 public class RandomGUI extends JPanel {
     private String todayStringFormat;
     private String todaySlangWord;
+    private JLabel slangWordLabel;
+
     public RandomGUI() {
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
         JPanel mainPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -21,7 +23,7 @@ public class RandomGUI extends JPanel {
 
         JPanel slangWordPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         getTodaySlangWord();
-        JLabel slangWordLabel = new JLabel(todaySlangWord);
+        slangWordLabel = new JLabel(todaySlangWord);
         slangWordLabel.setFont(new Font("Arial", Font.PLAIN, 18));
         slangWordPanel.add(slangWordLabel);
 
@@ -75,6 +77,13 @@ public class RandomGUI extends JPanel {
             fo.saveTodayWord(todaySlangWord);
         } else {
             todaySlangWord = savedData.get(1);
+        }
+    }
+
+    public void reload() {
+        getTodaySlangWord();
+        if (slangWordLabel != null) {
+            slangWordLabel.setText(todaySlangWord);
         }
     }
 }
