@@ -5563,7 +5563,6 @@ TANJ`There Ain't No Justice
 SOMD`Sh*t On My Dick
 PISSED`Angry| Drunk
 ^_~`Wink
-SOML`Story Of My Life
 CATFISH`Individual Who Creates a False Online Identity
 FIFO`First In First Out
 NAB`NOOB
@@ -6760,7 +6759,7 @@ YBWM`You Belong With Me
 HAGD`Have A Good Day
 WYBMV`Will You Be My Valentine?
 SLUGS`Bullets
-LMSO`Laughing My Socks Off
+LMSO`:)
 HAGL`Have A Good Life
 IDLT`I Don't Like That
 IDLY`I Don't Love/Like You

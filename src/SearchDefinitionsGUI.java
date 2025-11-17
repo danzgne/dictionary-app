@@ -5,10 +5,6 @@ import javax.swing.event.DocumentListener;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.*;
-import javax.swing.text.DefaultHighlighter;
-import javax.swing.text.Highlighter;
-import javax.swing.text.BadLocationException;
-import javax.swing.text.JTextComponent;
 import javax.swing.plaf.basic.BasicComboBoxEditor;
 
 /**
@@ -17,7 +13,6 @@ import javax.swing.plaf.basic.BasicComboBoxEditor;
  */
 
 public class SearchDefinitionsGUI extends JPanel implements DocumentListener, ActionListener {
-//    private final JTextField searchField = new JTextField(20);
     JComboBox<String> searchBox = new JComboBox<>();
     JTextField  editorField = new JTextField(20);
     private final JTextArea resultText = new JTextArea(8, 50);
@@ -130,42 +125,10 @@ public class SearchDefinitionsGUI extends JPanel implements DocumentListener, Ac
 
         if (keyword.isEmpty()) {
             resultText.setText("");
-//            removeHighlights(resultText);
         } else if (results.isEmpty()) {
             resultText.setText("No slang words found for: " + keyword);
-//            removeHighlights(resultText);
         } else {
             resultText.setText(results);
-//            highlight(resultText, keyword);
         }
     }
-//
-//    private void removeHighlights(JTextComponent textComp) {
-//        Highlighter hl = textComp.getHighlighter();
-//        hl.removeAllHighlights();
-//    }
-//
-//    private void highlight(JTextArea textComp, String patternLower) {
-//        if (patternLower == null || patternLower.isEmpty()) {
-//            removeHighlights(textComp);
-//            return;
-//        }
-//
-//        Highlighter hl = textComp.getHighlighter();
-//        Highlighter.HighlightPainter painter = new DefaultHighlighter.DefaultHighlightPainter(Color.GREEN);
-//        hl.removeAllHighlights();
-//
-//        String textLower = textComp.getText().toLowerCase();
-//        int index = textLower.indexOf(patternLower);
-//        while (index >= 0) {
-//            int end = index + patternLower.length();
-//            try {
-//                hl.addHighlight(index, end, painter);
-//            } catch (BadLocationException ble) {
-//                ble.printStackTrace();
-//            }
-//            index = textLower.indexOf(patternLower, end);
-//        }
-//    }
-
 }

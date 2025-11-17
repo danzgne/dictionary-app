@@ -1,8 +1,6 @@
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @author Hoang Dang
@@ -52,7 +50,11 @@ public class SlangWordList {
 
     public ArrayList<String> findBySlangWord(String word) {
         ArrayList<String> defs = dictionary.get(word);
-        return defs == null ? null : new ArrayList<>(defs);
+        if (defs == null) {
+            return null;
+        } else {
+            return new ArrayList<>(defs);
+        }
     }
 
     public String findByDefinitions(String keyword) {
@@ -115,18 +117,68 @@ public class SlangWordList {
         fo.readFile("resources/slang.txt", dictionary);
     }
 
-    public String getRandomSlangWord() {
+    public ArrayList<String> getRandomSlangWord() {
         ArrayList<String> keys = new ArrayList<>(dictionary.keySet());
         int randomIndex = (int) (Math.random() * keys.size());
         String slangWord = keys.get(randomIndex);
         ArrayList<String> definitions = dictionary.get(slangWord);
-        StringBuilder result = new StringBuilder(slangWord).append(" : ");
+        ArrayList<String> result = new ArrayList<>();
+        result.add(slangWord);
         for (int i = 0; i < definitions.size(); i++) {
-            result.append(definitions.get(i));
-            if (i != definitions.size() - 1) {
-                result.append(" | ");
+            result.add(definitions.get(i));
+        }
+        return result;
+    }
+
+    public ArrayList<String> getRandomDefinitions(String excludeSlang) {
+        ArrayList<String> allDefs = new ArrayList<>();
+        ArrayList<String> excludeDefs = dictionary.get(excludeSlang);
+
+        //Collect all definitions except from the excluded slang
+        for (Map.Entry<String, ArrayList<String>> entry : dictionary.entrySet()) {
+            if (!entry.getKey().equals(excludeSlang)) {
+                allDefs.addAll(entry.getValue());
             }
         }
-        return result.toString();
+
+        //Shuffle and pick 3 random definitions
+        ArrayList<String> result = new ArrayList<>();
+        ArrayList<String> shuffled = new ArrayList<>(allDefs);
+        Collections.shuffle(shuffled);
+
+        int count = 0;
+        for (String def : shuffled) {
+            if (count >= 3)
+                break;
+            if (excludeDefs == null || !excludeDefs.contains(def)) {
+                result.add(def);
+                count++;
+            }
+        }
+
+        return result;
     }
+
+    public ArrayList<String> getRandomSlangWords(String excludeSlang) {
+        ArrayList<String> keys = new ArrayList<>(dictionary.keySet());
+        keys.remove(excludeSlang);
+        Collections.shuffle(keys);
+
+        ArrayList<String> result = new ArrayList<>();
+        for (int i = 0; i < Math.min(3, keys.size()); i++) {
+            result.add(keys.get(i));
+        }
+
+        return result;
+    }
+
+    public String getOneRandomDefinition(String slangWord) {
+        ArrayList<String> defs = dictionary.get(slangWord);
+        if (defs == null || defs.isEmpty()) {
+            return null;
+        }
+        int randomIndex = (int) (Math.random() * defs.size());
+        return defs.get(randomIndex);
+    }
+
 }

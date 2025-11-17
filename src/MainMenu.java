@@ -2,6 +2,7 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.plaf.nimbus.NimbusLookAndFeel;
 
 /**
  * @author Hoang Dang
@@ -10,7 +11,10 @@ import javax.swing.border.EmptyBorder;
 
 public class MainMenu extends JPanel implements ActionListener {
     private static JFrame frame;
-    JPanel cards = new JPanel(new CardLayout());
+    private JPanel cards = new JPanel(new CardLayout());
+    private JPanel menuSection;
+    private JPanel randomSection;
+    private JButton[] topButtons;
 
     final static String SEARCH = "Search";
     final static String SEARCHDEFINITONS = "Search Definitions";
@@ -48,6 +52,8 @@ public class MainMenu extends JPanel implements ActionListener {
         gameMode.setFocusPainted(false);
         gameMode.addActionListener(this);
 
+        // Store buttons for enable/disable
+        topButtons = new JButton[]{buttonSearch, buttonSearchDef, buttonEdit, gameMode};
 
         //Add to top panel
         topPanel.add(buttonSearch);
@@ -59,7 +65,7 @@ public class MainMenu extends JPanel implements ActionListener {
                 JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
 
         //Menu bar
-        JPanel menuSection = new JPanel(new BorderLayout());
+        menuSection = new JPanel(new BorderLayout());
         JSeparator sep1 = new JSeparator(SwingConstants.HORIZONTAL);
         sep1.setPreferredSize(new Dimension(1, 2));
         menuSection.add(sep1, BorderLayout.SOUTH);
@@ -94,7 +100,16 @@ public class MainMenu extends JPanel implements ActionListener {
         menuSection.add(menuBar, BorderLayout.NORTH);
 
         //Random section
-        menuSection.add(new RandomGUI(), BorderLayout.CENTER);
+        randomSection = new JPanel(new BorderLayout());
+        randomSection.add(new RandomGUI(), BorderLayout.CENTER);
+        JPanel refreshPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JButton refreshButton = new JButton("Refresh");
+        refreshButton.setFocusPainted(false);
+        refreshPanel.add(refreshButton);
+        refreshButton.addActionListener(this);
+
+        randomSection.add(refreshPanel, BorderLayout.SOUTH);
+        menuSection.add(randomSection, BorderLayout.CENTER);
 
         //Header wrapper: top panel + separator
         JPanel header = new JPanel(new BorderLayout());
@@ -108,7 +123,9 @@ public class MainMenu extends JPanel implements ActionListener {
         cards.add(new SearchGUI(), SEARCH);
         cards.add(new SearchDefinitionsGUI(), SEARCHDEFINITONS);
         cards.add(new ManagementGUI(), MANAGEMENT);
-        cards.add(new JLabel("Game mode"), GAMEMODE);
+        GameModeGUI gameModeGUI = new GameModeGUI();
+        gameModeGUI.setMainMenu(this);
+        cards.add(gameModeGUI, GAMEMODE);
         cards.setBorder(new EmptyBorder(12, 12, 12, 12));
 
         //Add to main frames
@@ -127,6 +144,8 @@ public class MainMenu extends JPanel implements ActionListener {
             cl.show(cards, SEARCH);
         } else if (cmd.equals(SEARCHDEFINITONS)) {
             cl.show(cards, SEARCHDEFINITONS);
+        } else if (cmd.equals(GAMEMODE)) {
+            cl.show(cards, GAMEMODE);
         } else if (cmd.equals(SLANGHISTORY)) {
             SlangSearchHistory h = SlangSearchHistory.getInstance();
             String[] columnNames = {"No.", "Slang Word", "Timestamp"};
@@ -135,13 +154,31 @@ public class MainMenu extends JPanel implements ActionListener {
             DefinitionsSearchHistory d = DefinitionsSearchHistory.getInstance();
             String[] columnNames = {"No.", "Definition Keyword", "Timestamp"};
             d.displayHistoryTable(frame, "Definitions Search History", columnNames);
+        } else if (cmd.equals("Refresh")) {
+            // Remove old random section
+            menuSection.remove(randomSection);
+            
+            // Create new random section
+            randomSection = new JPanel(new BorderLayout());
+            randomSection.add(new RandomGUI(), BorderLayout.CENTER);
+            JPanel refreshPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+            JButton refreshButton = new JButton("Refresh");
+            refreshButton.setFocusPainted(false);
+            refreshPanel.add(refreshButton);
+            refreshButton.addActionListener(this);
+
+            randomSection.add(refreshPanel, BorderLayout.SOUTH);
+            menuSection.add(randomSection, BorderLayout.CENTER);
+            
+            // Refresh UI
+            menuSection.revalidate();
+            menuSection.repaint();
         }
     }
 
     private static void createAndShowGUI() {
-        //Copilot suggested Nimbus look and feel here!
         try {
-            UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
+            UIManager.setLookAndFeel(new NimbusLookAndFeel());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -169,7 +206,6 @@ public class MainMenu extends JPanel implements ActionListener {
         frame.setSize(new Dimension(750, 610));
         frame.setMinimumSize(minSize);
 
-        //Copilot suggested code to enforce minimum size here!
         frame.addComponentListener(new ComponentAdapter() {
             @Override
             public void componentResized(ComponentEvent e) {
@@ -190,6 +226,14 @@ public class MainMenu extends JPanel implements ActionListener {
 
     public static void run() {
         createAndShowGUI();
+    }
+
+    public void setTopButtonsEnabled(boolean enabled) {
+        if (topButtons != null) {
+            for (JButton btn : topButtons) {
+                btn.setEnabled(enabled);
+            }
+        }
     }
 
 }

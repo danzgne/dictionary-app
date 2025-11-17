@@ -116,7 +116,6 @@ public class DeleteGUI extends JDialog implements ActionListener {
 
     private void saveAndClose(SlangWordList swl, String slangWord) {
         swl.getList().remove(slangWord);
-
         JOptionPane.showMessageDialog(this,
                 "The slang word \"" + slangWord + "\" has been deleted successfully.",
                 "Success",

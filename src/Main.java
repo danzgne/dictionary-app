@@ -4,6 +4,7 @@ public class Main {
         SlangSearchHistory.initWith();
         DefinitionsSearchHistory.initWith();
 
+
         MainMenu mainMenu = new MainMenu();
         mainMenu.run();
     }
